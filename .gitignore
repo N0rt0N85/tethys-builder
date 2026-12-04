@@ -1,0 +1,18 @@
+# The kits are release assets, never files of this repository: an archive, an
+# unpacked kit or anything a kit produced must not be committed here.
+*.zip
+Tethys-kit-*/
+out/
+films/
+engines/
+# Game data and disc images, whatever put them here.
+*.lvl
+*.LVL
+*.ddv
+*.DDV
+*.cpk
+*.CPK
+*.bin
+*.BIN
+*.cue
+*.iso
