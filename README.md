@@ -83,6 +83,9 @@ build of each game its engines are, what was verified and what was never run:
 read it before you report a problem, and give the kit's date and the game's
 edition when you do. [CHANGELOG.md](CHANGELOG.md) keeps the list.
 
+**Abe's Exoddus is still experimental.** It is behind Oddysee: the frame rate
+still drops in places, and that is not fixed yet.
+
 ## Licences
 
 The converter scripts are the Tethys project's own code, under the MIT licence.
