@@ -16,9 +16,9 @@ and the films of the game **you own** into the disc.
 | | |
 |---|---|
 | **The game** | The PC version, installed (Steam or GOG) or the files of the retail CD. Buy it if you do not own it, links below. |
-| **Python 3** | With Pillow and numpy: `python -m pip install pillow numpy` |
+| **Python 3** | Tested with Python 3.11, with Pillow and numpy: `python -m pip install pillow numpy`. On Windows, install it from [python.org](https://www.python.org/downloads/) and tick *Add python.exe to PATH*; if `python` opens the Microsoft Store instead, type `py`. |
 | **For the films only** | Windows, and ffmpeg (`winget install Gyan.FFmpeg`). The disc itself needs neither. |
-| **Disk** | A disc with its films is about 450 MB for Oddysee and 700 MB for Exoddus; converting the films also needs temporary space, freed at the end. |
+| **Disk** | A disc is about 90 MB without its films, 450 MB with them for Oddysee and 700 MB for Exoddus. Making the films needs temporary space on top, freed at the end: see [The films](#the-films). |
 
 No compiler, no SDK, no git: the kit is self-contained.
 
@@ -29,9 +29,11 @@ No compiler, no SDK, no git: the kit is self-contained.
 
 ## Make a disc
 
-1. Download the archive of the latest kit from the
-   [Releases](../../releases) page and unpack it.
-2. In the unpacked directory:
+1. On the [latest release](../../releases/latest), download
+   **`Tethys-kit-<date>.zip`** and unpack it. Not the two *Source code*
+   archives GitHub adds to every release: they hold only this page.
+2. Open a terminal in the unpacked directory (Windows: right-click inside the
+   folder in Explorer, *Open in Terminal*) and type:
 
    ```
    python tethys_convert.py "<the directory the game is installed in>"
@@ -41,9 +43,9 @@ No compiler, no SDK, no git: the kit is self-contained.
    `C:\Program Files (x86)\Steam\steamapps\common\Oddworld Abes Oddysee`.
 
 The game and its language are read off your install: there is nothing to
-choose. The disc comes out in `out/` as a `.cue` and a `.bin`. It took about
-six minutes for Oddysee and eleven for Exoddus on the machine it was measured
-on.
+choose. A line appears as each level is done, the first after a minute or two.
+The disc comes out in `out/` as a `.cue` and a `.bin`. It took about six
+minutes for Oddysee and eleven for Exoddus on the machine it was measured on.
 
 ## The films
 
@@ -58,13 +60,23 @@ It takes from twenty minutes to an hour, and leaves the packs in the kit's
 `films/` directory, where `tethys_convert.py` finds them by itself.
 `python tethys_convert.py "<game dir>" --make-films` does both in one go.
 
+Making the films writes a great many temporary files: up to about 2 GB per
+film being made, about 3 GB measured with two at once (the default on eight
+cores). Keep them on a fast internal disk: on an SD card, one film took close
+to an hour. `--work <dir>` puts them elsewhere, `--jobs <n>` sets how many
+films are made at once, and a run that was stopped continues where it stopped.
+
 ## Use the disc
 
 The image is `MODE1/2352`, a raw track, not a plain ISO.
 
 - **ODE (SAROO, MODE, Fenrir ...)**: copy the `.bin` and the `.cue` together.
-- **Burning**: burn the `.cue`, not the `.bin`.
 - **Emulators**: Ymir, Kronos and Mednafen all take the `.cue`.
+- **Burning**: burn the `.cue`, not the `.bin`. A Saturn as sold does not
+  start a CD-R: it needs a modchip, or a boot method of its own.
+
+In the game, **START+Y** saves where you stand and **START+Z** goes back there.
+The buttons drawn in the game's screens are the Saturn pad's.
 
 ## Languages
 
@@ -80,18 +92,28 @@ Oddysee, `--lang en` makes an English disc from any install.
 
 This is a port in progress, not a finished product. Each release says which
 build of each game its engines are, what was verified and what was never run:
-read it before you report a problem, and give the kit's date and the game's
-edition when you do. [CHANGELOG.md](CHANGELOG.md) keeps the list.
+read it before you report a problem. [CHANGELOG.md](CHANGELOG.md) keeps the
+list.
 
 **Abe's Exoddus is still experimental.** It is behind Oddysee: the frame rate
 still drops in places, and that is not fixed yet.
 
+## Reporting a problem
+
+Open an issue on the [Issues](../../issues) page and give:
+
+- the kit's date (in the name of its archive and of its directory);
+- the game's edition: Steam, GOG or CD, and its language;
+- where the disc ran: which emulator, which ODE, or a console;
+- what `tethys_convert.py` printed, when the problem is in making the disc
+  (the kit's `README.txt` says how to get its full output).
+
 ## Licences
 
-The converter scripts are the Tethys project's own code, under the MIT licence.
-The engine in `engines/` is compiled from R.E.L.I.V.E., which carries no
-licence, and links Sega's SGL. The film tools are under their own terms,
-written in the kit beside them:
+The converter scripts are the Tethys project's own code, under the MIT licence
+([LICENSE](LICENSE)). The engine in `engines/` is compiled from R.E.L.I.V.E.,
+which carries no licence, and links Sega's SGL. The film tools are under their
+own terms, written in the kit beside them:
 `ddv_extract.exe` is under the GNU GPL version 2 and its complete source is in
 the kit (`tools/ddv_extract/source`), `masher_extract.exe` is MIT.
 
