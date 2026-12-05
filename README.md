@@ -17,7 +17,7 @@ and the films of the game **you own** into the disc.
 |---|---|
 | **The game** | The PC version, installed (Steam or GOG) or the files of the retail CD. Buy it if you do not own it, links below. |
 | **Python 3** | Tested with Python 3.11, with Pillow and numpy: `python -m pip install pillow numpy`. On Windows, install it from [python.org](https://www.python.org/downloads/) and tick *Add python.exe to PATH*; if `python` opens the Microsoft Store instead, type `py`. |
-| **For the films only** | Windows, and ffmpeg (`winget install Gyan.FFmpeg`). The disc itself needs neither. |
+| **For the films only** | On Windows: ffmpeg (`winget install Gyan.FFmpeg`). Elsewhere: ffmpeg, gcc and wine, with the codec put in the wine prefix by `winetricks cinepak`. The disc itself needs none of them. |
 | **Disk** | A disc is about 90 MB without its films, 450 MB with them for Oddysee and 700 MB for Exoddus. Making the films needs temporary space on top, freed at the end: see [The films](#the-films). |
 
 No compiler, no SDK, no git: the kit is self-contained.
@@ -50,11 +50,15 @@ minutes for Oddysee and eleven for Exoddus on the machine it was measured on.
 ## The films
 
 A disc made without films is complete and playable: every film cuts instantly.
-To have them, convert your own once, before the disc (Windows, ffmpeg):
+To have them, convert your own once, before the disc:
 
 ```
 python tethys_films.py "<the directory the game is installed in>"
 ```
+
+Off Windows the film programs of the kit run under wine. That was run once,
+on Linux with Abe's Oddysee, by a user and not by this project; Exoddus under
+wine was never run.
 
 It takes from twenty minutes to an hour, and leaves the packs in the kit's
 `films/` directory, where `tethys_convert.py` finds them by itself.
