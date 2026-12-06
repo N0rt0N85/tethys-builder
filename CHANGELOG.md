@@ -4,6 +4,86 @@ One entry per kit, the newest first. A kit is named by its date; its engines
 are named by the build of each game they come from (`478.ao.5` is Oddysee,
 `478.ae.5` is Exoddus).
 
+## Kit 2026-12-06
+
+| Game | Engine | Languages |
+|---|---|---|
+| Abe's Oddysee | 486.ao.2 | French, Spanish, English: one engine, the language written from your `AbeWin.exe` |
+| Abe's Exoddus | 490.ae.1 | French, Spanish, English: one engine per language |
+
+**In this kit**
+
+- Exoddus: a fix for the stop `TETHYS FATAL: wz STP01C30` on the way back from
+  a demo chosen on the Options > Demos page. It happened every time, whether
+  the demo ended by itself or was stopped by a button. Back on that page the
+  menu could not find one free piece of memory large enough for Abe's speech
+  animations: it now comes back without the door animation it does not play
+  there, and what the demo leaves behind is freed earlier.
+- Oddysee: the demos the menu plays by itself speak again. No GameSpeak phrase
+  of a recorded demo was spoken, so every demo that depends on one went wrong:
+  Abe did not mount Elum, the rings were not given and the mines stayed, the
+  Slig was not possessed.
+- Oddysee: at the end of the Loading page the first room is painted under a
+  short black, instead of arriving in bands over a picture with the wrong
+  colours.
+- Oddysee keeps the fix of the kit of 2026-12-05 (the stop under the Paramonia
+  bell).
+
+**Verified**
+
+- Exoddus 490.ae.1, in the Mednafen emulator, without a RAM cartridge, on the
+  French disc: a demo of the Demos page stopped by a button and another left
+  to its end, the way back to the main menu, a demo the menu starts by itself,
+  a game started and left through the pause menu. No stop; the memory of the
+  menu is the same after each way back.
+- Exoddus 490.ae.1, Spanish and English discs, same emulator: a demo of the
+  Demos page stopped by a button, with the same result.
+- Oddysee 486.ao.2 on a console without a RAM cartridge, French disc: the
+  thirty demos of the menu were filmed and compared with the PlayStation
+  ones. The four that ended differently because of a missing phrase (12, 21,
+  22, 26) now end the same way.
+- A disc made by this kit from a directory holding nothing but the kit,
+  Exoddus French without films, compared file by file with the disc the
+  project builds from source: 29 of 29 files identical, and the same boot
+  area.
+
+**Never run**
+
+- **Exoddus 490.ae.1 on a console.** The stop was found and the fix checked in
+  an emulator only.
+- Exoddus: the credits and the end of the game, which go back to the menu the
+  same way a demo does.
+- Oddysee: the Paramonia bell itself has not been replayed by this project
+  since its fix. Whether the first room now comes up whole after the Loading
+  page was not checked on the console film.
+- A disc made by this kit on a real console.
+- The films outside Windows: run once, on Linux with Abe's Oddysee, by a user
+  and not by this project. Exoddus under wine was never run.
+- Exoddus: the saves of this engine. The two-part save was tried on 478.ae.3,
+  in Mednafen.
+- Oddysee: the pad remap prompts, the console's own memory manager listing a
+  save, the hint flies in Spanish and in English.
+- An edition of either game in a language other than French, Spanish or
+  English.
+
+**Known**
+
+- Exoddus: the frame rate drops where many things move at once. Measured, not
+  fixed in this kit.
+- Oddysee: one demo of the menu still ends differently from the PlayStation
+  one. No phrase is involved; the cause is not known.
+- Oddysee: at the start of a demo the room stays still and empty for a moment
+  (up to 2.8 seconds) before everything appears at once.
+- Oddysee: on the console film of this engine the Loading page lasted 1 to 4.5
+  seconds longer than on the previous engine's. The cause was not found.
+- Oddysee, Monsaic Lines, the screen where three Sligs fire at once: the frame
+  rate and the game speed drop while they fire (reported from a console). Not
+  addressed in this kit.
+- Oddysee, the same screen: a hitch of about a third of a second when the
+  security orbs' laser starts. Not checked since the kit of 2026-12-05.
+- Oddysee, Spanish: a dim speck, one pixel wide and two high, left of each "up"
+  arrow on the controls page.
+
 ## Kit 2026-12-05
 
 | Game | Engine | Languages |
