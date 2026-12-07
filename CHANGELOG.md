@@ -4,6 +4,111 @@ One entry per kit, the newest first. A kit is named by its date; its engines
 are named by the build of each game they come from (`478.ao.5` is Oddysee,
 `478.ae.5` is Exoddus).
 
+## Kit 2026-12-07b
+
+| Game | Engine | Languages |
+|---|---|---|
+| Abe's Oddysee | 496.ao.1 | French, Spanish, English: one engine, the language written from your `AbeWin.exe` |
+| Abe's Exoddus | 496.ae.1 | French, Spanish, English: one engine per language |
+
+**In this kit**
+
+- Exoddus: a fix for the stops `TETHYS FATAL: wz BWP13C14` and
+  `TETHYS FATAL: wz BRP27C09` without a RAM cartridge: the demos "Glukkon" and
+  "Tortured Mudokons" played, then stopped there, and a game played on those
+  screens of Bonewerkz and of the Brewery was expected to stop the same way.
+  Memory was full when Abe walked in. When a file cannot be loaded for lack of
+  memory, the game now gives back three of Abe's animation sets, and if that
+  is not enough it builds the foreground of the screen being entered at once
+  and releases its source data.
+- Exoddus: what that costs. After such a moment, the first time Abe is knocked
+  back, is thrown forward or leaves an edge, the disc is read for an instant
+  before the animation plays.
+- Exoddus: the debug overlay (START+L) has a field at the end of row 28, `ev`,
+  three digits: the hundreds count the foregrounds built early since the
+  console was started, the last two the animation sets given back.
+- Oddysee, Monsaic Lines, the screen where three Sligs fire at once: less work
+  per frame. In the emulator a game tick takes 24.6 ms of work there, against
+  30.0 before. Three changes: a picture of the far plane is stored at the size
+  it is drawn at instead of being stored whole and reduced at each draw; the
+  video memory a muzzle flash or a shell has just left is handed to the next
+  one; a picture already stored is found faster. The pictures on screen are
+  the same.
+
+**Verified**
+
+- Exoddus, in the Mednafen emulator, without a RAM cartridge, on the French
+  disc, memory read block by block: "Glukkon" plays to its end and comes back
+  to the list, Abe's three sets given back (66,700 bytes free on the screen
+  where it stopped); "Tortured Mudokons", played next, plays to its end and
+  comes back to the list, the foreground built early (as little as 4,920 bytes
+  free on its screen during the stay). Abe knocked back afterwards: his
+  animation is read again from the disc and plays.
+- Exoddus: the Spanish and English discs boot to their main menu in the same
+  emulator.
+- Oddysee, same emulator, without a RAM cartridge, French disc: the same saved
+  state reloaded with the engine before and after, 30.0 then 24.6 ms of work
+  per game tick; each change switched on and off on the same game frames, 19
+  and 34 pictures in a row, identical pixel for pixel; seven minutes of the
+  menu's demos without a stop.
+- These measurements were made on test builds numbered 495. The engines of
+  this kit were built again after their source was recorded: each is the same
+  program, byte for byte, except its build number.
+- Two discs made by this kit from a directory holding nothing but the kit,
+  French, without films, compared file by file with the discs the project
+  builds from source: Oddysee, 22 of 22 files identical and the same boot
+  area; Exoddus, 29 of 29 files identical and the same boot area.
+
+**Never run**
+
+- **Oddysee 496.ao.1 on a console.** Emulators under-count the work of the
+  console's video chips, and not evenly: whether the screen of the three Sligs
+  now holds its frame rate on a console is not known.
+- **Exoddus 496.ae.1 on a console.**
+- Oddysee: the Spanish and English discs (the same engine as the French one, a
+  language block apart); an object that moves from the far plane to the near
+  one while it is on screen.
+- Exoddus: a demo or a game on the Spanish and English discs; the 20 other
+  demos of the French disc on this engine; a reload or a death after one of
+  the two releases; the thrown-forward and the edge animations read again from
+  the disc; a RAM cartridge.
+- Exoddus: a saved game made in play and loaded with a Scrab, a Glukkon, a
+  crawling Slig or a Greeter alive; the credits and the end of the game.
+- A disc made by this kit on a real console.
+- The films outside Windows: run once, on Linux with Abe's Oddysee, by a user
+  and not by this project. Exoddus under wine was never run.
+- Oddysee: the pad remap prompts, the console's own memory manager listing a
+  save, the hint flies in Spanish and in English.
+- An edition of either game in a language other than French, Spanish or
+  English.
+
+**Known**
+
+- Exoddus without a RAM cartridge: the Brewery has almost no free memory. The
+  screen where "Tortured Mudokons" used to stop now runs, with as little as
+  4,920 bytes free. Other screens of the last levels were not counted.
+- Exoddus: the frame rate drops where many things move at once. Measured, not
+  fixed in this kit.
+- Oddysee without a RAM cartridge: memory stays tight on the screen under the
+  Paramonia bell while Abe gets off Elum.
+- Oddysee, the screen of the three Sligs: each shot still costs its muzzle
+  flash, its shell and its sound, which this kit does not touch.
+- Oddysee: small hitches on some animations at a screen change, reported from
+  a console on the kit of 2026-12-05. The cause is not known.
+- Oddysee, the screen of the three Sligs: a hitch of about a third of a second
+  when the security orbs' laser starts. Not checked since the kit of
+  2026-12-05.
+- Oddysee: one demo of the menu still ends differently from the PlayStation
+  one: Abe turns back a few steps later and leaves the screen. The cause is
+  not known.
+- Oddysee: at the start of a demo the room stays still and empty for a moment
+  (up to 2.8 seconds) before everything appears at once.
+- Oddysee: on the console film of the engine of 2026-12-06 the Loading page
+  lasted 1 to 4.5 seconds longer than on the engine before it. The cause was
+  not found.
+- Oddysee, Spanish: a dim speck, one pixel wide and two high, left of each "up"
+  arrow on the controls page.
+
 ## Kit 2026-12-07
 
 | Game | Engine | Languages |
