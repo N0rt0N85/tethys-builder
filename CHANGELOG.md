@@ -4,6 +4,115 @@ One entry per kit, the newest first. A kit is named by its date; its engines
 are named by the build of each game they come from (`478.ao.5` is Oddysee,
 `478.ae.5` is Exoddus).
 
+## Kit 2026-12-07c
+
+| Game | Engine | Languages |
+|---|---|---|
+| Abe's Oddysee | 496.ao.1 | French, Spanish, English: one engine, the language written from your `AbeWin.exe` |
+| Abe's Exoddus | 498.ae.1 | French, Spanish, English: one engine per language |
+
+**In this kit**
+
+- Exoddus: blood is drawn in groups, the way Oddysee already draws its own. A
+  spray was 50 droplets, each a sprite; it is now 13 sprites, each holding
+  four droplets and a dark dither between them. The spray reads fuller and a
+  little larger than on the PC.
+- Exoddus: fewer hitches where many short-lived particles are born at once,
+  such as a Glukkon chanting while a Slig fires. Each particle asks for its
+  own place in video memory, and finding one took 2.9 ms on average on the
+  screen measured, up to 38 ms. The place a particle has just left is now
+  handed to the next one of the same size (what Oddysee does since the kit of
+  2026-12-07b, with twice as many places remembered). In the emulator those
+  requests cost 2.8 ms per game tick on that screen, against 6.6 before. The
+  pictures on screen are the same.
+- Exoddus: 2,360 bytes of main memory given back to the engine, which the two
+  changes above then use. The engine now reads up to 170 files in the root of
+  its disc; the discs hold 167.
+- Oddysee: unchanged. Its engine is the one of the kit of 2026-12-07b.
+
+**Verified**
+
+- Exoddus, in the Mednafen emulator, without a RAM cartridge, on the French
+  disc: the 22 demos of the Demos page played one after the other, each to its
+  end and back to the list; no sprite dropped, no video memory request
+  refused.
+- Exoddus, same emulator and disc: the demo "Glukkon" replayed from one saved
+  state with the change off and on, 6.6 then 2.8 ms per game tick spent on
+  video memory requests over 209 ticks; 39 pictures in a row identical pixel
+  for pixel. A demo makes three puffs of smoke per bullet impact where a game
+  makes one, so these figures are the heavy case.
+- Exoddus: on the same game frames a spray is 13 sprites against 50. No gain
+  in time was measured on that screen, where one spray shows at a time.
+- Exoddus: the French disc keeps 220 bytes of main memory above what the gas
+  of the two largest gas rooms of the Mines needs to be drawn in two passes.
+- Oddysee is not changed by this work: built from the same source, its
+  program differs from 496.ao.1 by one byte, the build number, and 149 of the
+  150 files of its disc are identical.
+- These measurements were made on test builds numbered 497, in French. The
+  Exoddus engines of this kit were built again after their source was
+  recorded: the French one is the same program, byte for byte, except its
+  version number. The Spanish and English ones were built then for the first
+  time, from the same source.
+- Two discs made by this kit from a directory holding nothing but the kit,
+  French, without films, compared file by file with the discs the project
+  builds from source: Oddysee, 22 of 22
+  files identical and the same boot area; Exoddus, 29 of 29 files identical
+  and the same boot area.
+
+**Never run**
+
+- **Exoddus 498.ae.1 on a console.** Emulators under-count the work of the
+  console's video chips, and not evenly: how much smoother the screen measured
+  is on a console is not known.
+- **Oddysee 496.ao.1 on a console.**
+- Exoddus: the Spanish and English engines, anywhere, not even to their main
+  menu; three sprays at once (a drill, a Fleech, a Glukkon shot); a saved
+  game, a film and the gas rooms on this engine; a RAM cartridge.
+- Exoddus: a saved game made in play and loaded with a Scrab, a Glukkon, a
+  crawling Slig or a Greeter alive; the credits and the end of the game.
+- Oddysee: the Spanish and English discs (the same engine as the French one, a
+  language block apart); an object that moves from the far plane to the near
+  one while it is on screen.
+- A disc made by this kit on a real console.
+- The films outside Windows: run once, on Linux with Abe's Oddysee, by a user
+  and not by this project. Exoddus under wine was never run.
+- Oddysee: the pad remap prompts, the console's own memory manager listing a
+  save, the hint flies in Spanish and in English.
+- An edition of either game in a language other than French, Spanish or
+  English.
+
+**Known**
+
+- Exoddus: the frame rate still drops where many things move at once. The
+  screen measured for this kit runs at 15 to 20 pictures per second in the
+  emulator; the search for a place in video memory, when the remembered places
+  do not fit, still takes 4 to 5 ms and now and then more than 30.
+- Exoddus: in one of the FeeCo Depot demos some animations stay undrawn for a
+  moment because video memory has no room for their picture (129 times in
+  that demo). It was already so with the kit of 2026-12-07b.
+- Exoddus without a RAM cartridge: the Brewery has almost no free memory. The
+  screen where "Tortured Mudokons" used to stop runs with as little as 4,920
+  bytes free. Other screens of the last levels were not counted.
+- Oddysee without a RAM cartridge: memory stays tight on the screen under the
+  Paramonia bell while Abe gets off Elum.
+- Oddysee, the screen of the three Sligs: each shot still costs its muzzle
+  flash, its shell and its sound.
+- Oddysee: small hitches on some animations at a screen change, reported from
+  a console on the kit of 2026-12-05. The cause is not known.
+- Oddysee, the screen of the three Sligs: a hitch of about a third of a second
+  when the security orbs' laser starts. Not checked since the kit of
+  2026-12-05.
+- Oddysee: one demo of the menu still ends differently from the PlayStation
+  one: Abe turns back a few steps later and leaves the screen. The cause is
+  not known.
+- Oddysee: at the start of a demo the room stays still and empty for a moment
+  (up to 2.8 seconds) before everything appears at once.
+- Oddysee: on the console film of the engine of 2026-12-06 the Loading page
+  lasted 1 to 4.5 seconds longer than on the engine before it. The cause was
+  not found.
+- Oddysee, Spanish: a dim speck, one pixel wide and two high, left of each "up"
+  arrow on the controls page.
+
 ## Kit 2026-12-07b
 
 | Game | Engine | Languages |
