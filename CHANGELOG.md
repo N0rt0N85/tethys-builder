@@ -4,6 +4,120 @@ One entry per kit, the newest first. A kit is named by its date; its engines
 are named by the build of each game they come from (`478.ao.5` is Oddysee,
 `478.ae.5` is Exoddus).
 
+## Kit 2026-12-07
+
+| Game | Engine | Languages |
+|---|---|---|
+| Abe's Oddysee | 490.ao.2 | French, Spanish, English: one engine, the language written from your `AbeWin.exe` |
+| Abe's Exoddus | 491.ae.1 | French, Spanish, English: one engine per language |
+
+**In this kit**
+
+- Oddysee: a fix for the stop `TETHYS FATAL: wz F1P01C03` when Abe gets off
+  Elum on the screen under the Paramonia bell, without a RAM cartridge
+  (reported from a console on the kit of 2026-12-05). There was enough free
+  memory, but in two pieces: the level's own tables sat in the middle of it.
+  They now go to the top when a level is loaded, and three of Abe's animation
+  sets are given back when a load is refused.
+- Oddysee: what that costs. After such a moment, the first time Abe is knocked
+  back, is thrown forward or leaves an edge, the disc is read for an instant
+  before the animation plays.
+- Oddysee: the debug overlay (START+L) has a new field on row 28, `ev`, the
+  number of animation sets given back since the console was started.
+- Exoddus: demos of the Options > Demos page that did not play. Eight of the
+  22 demos of the French disc and nine of the 23 of the Spanish and English
+  discs either loaded their level and left Abe standing under the player's
+  pad, with no way out but a reset, or stopped on their Loading page on
+  `TETHYS FATAL: ZN save`. The demos the menu plays by itself stopped at the
+  third.
+- Exoddus: a fix for the stop `TETHYS FATAL: ZN save` when a saved game is
+  loaded with a Scrab, a Glukkon, a mine car, a crawling Slig or a Greeter
+  alive in it (a quick save, or the checkpoint after a death).
+- Exoddus: the second processor now finishes decoding the animation pictures
+  of the next frame; it was cut off at the first picture drawn. Smoother on
+  loaded screens in the emulator, not measured on a console.
+- Exoddus: more free memory on every screen: the source data of the
+  foreground is released once the foreground is built.
+- Exoddus: mine blasts and smoke puffs are stored smaller and drawn at the
+  size they had, as in Oddysee.
+
+**Verified**
+
+- Oddysee 490.ao.2, in the Mednafen emulator, without a RAM cartridge, on the
+  English disc, memory read block by block at each step: the bell rung, Elum
+  mounted, then dismounted on the screen of the report. Without the move of
+  the level's tables the emulator stops there as the console did, with its
+  memory within 48 bytes of the one on the console photograph; with it Abe
+  gets off, and a second time after mounting again. Abe shot
+  afterwards: his knock-back plays, read again from the disc. Back to the main
+  menu and a new game: nothing left behind.
+- Exoddus, in the Mednafen emulator, without a RAM cartridge, on a French test
+  disc built from the same sources: the 22 demos of the Demos page played one
+  after the other, 20 go to their end and come back to the list; four demos
+  the menu starts by itself, in a row; a quick save and its reload in a game.
+- Exoddus 491.ae.1, the three discs, same emulator: "Minecar" on the French
+  and English discs, "Mudokons 3" on the English one, "Crawling Sligs" on the
+  Spanish one. Each plays and comes back to the list.
+- Two discs made by this kit from a directory holding nothing but the kit,
+  French, without films, compared file by file with the discs the project
+  builds from source: Oddysee 22 of 22 files identical, Exoddus 29 of 29 and
+  the same boot area. The Oddysee boot area differs by one byte, the day of
+  its date: the project's French disc was mastered a few minutes before
+  midnight, the engine in the kit a few minutes after.
+
+**Never run**
+
+- **Oddysee 490.ao.2 on a console.** The stop was reported from a console; the
+  cause was found and the fix checked in an emulator only.
+- Oddysee 490.ao.2: the French and Spanish discs (the same engine as the
+  English one, a language block apart); the thrown-forward animation read
+  again from the disc; START+Y and START+Z after a dismount; any level but
+  the menu, Paramonia and RuptureFarms.
+- **Exoddus 491.ae.1 on a console.**
+- Exoddus: on the Spanish and English discs, the demos other than the three
+  named above.
+- Exoddus: a saved game made in play and loaded with a Scrab, a Glukkon, a
+  crawling Slig or a Greeter alive: the demos do it from the game's own
+  recorded saves.
+- Exoddus: the credits and the end of the game.
+- A disc made by this kit on a real console.
+- The films outside Windows: run once, on Linux with Abe's Oddysee, by a user
+  and not by this project. Exoddus under wine was never run.
+- Oddysee: the pad remap prompts, the console's own memory manager listing a
+  save, the hint flies in Spanish and in English.
+- An edition of either game in a language other than French, Spanish or
+  English.
+
+**Known**
+
+- Exoddus without a RAM cartridge: the demos "Glukkon" and "Tortured
+  Mudokons" start, play, then stop on `TETHYS FATAL: wz BWP13C14` and
+  `TETHYS FATAL: wz BRP27C09`. Memory is full when Abe walks into that screen
+  of Bonewerkz and of the Brewery, and a game played there is expected to stop
+  the same way. The second already did in the kit of 2026-12-06.
+- Exoddus: the frame rate drops where many things move at once. Measured, not
+  fixed in this kit.
+- Oddysee without a RAM cartridge: memory stays tight on the screen under the
+  Paramonia bell while Abe gets off Elum.
+- Oddysee, Monsaic Lines, the screen where three Sligs fire at once: the frame
+  rate and the game speed drop while they fire. Reported again from a console
+  with the overlay: the screen needs a hair more than one frame of work per
+  frame. Not addressed in this kit.
+- Oddysee: small hitches on some animations at a screen change, reported from
+  a console on the kit of 2026-12-05. The cause is not known.
+- Oddysee, the screen of the three Sligs: a hitch of about a third of a second
+  when the security orbs' laser starts. Not checked since the kit of
+  2026-12-05.
+- Oddysee: one demo of the menu still ends differently from the PlayStation
+  one. No phrase is involved; the cause is not known.
+- Oddysee: at the start of a demo the room stays still and empty for a moment
+  (up to 2.8 seconds) before everything appears at once.
+- Oddysee: on the console film of the engine of 2026-12-06 the Loading page
+  lasted 1 to 4.5 seconds longer than on the engine before it. The cause was
+  not found.
+- Oddysee, Spanish: a dim speck, one pixel wide and two high, left of each "up"
+  arrow on the controls page.
+
 ## Kit 2026-12-06
 
 | Game | Engine | Languages |
