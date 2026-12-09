@@ -4,6 +4,81 @@ One entry per kit, the newest first. A kit is named by its date; its engines
 are named by the build of each game they come from (`478.ao.5` is Oddysee,
 `478.ae.5` is Exoddus).
 
+## Kit 2026-12-09
+
+| Game | Engine | Languages |
+|---|---|---|
+| Abe's Oddysee | 496.ao.1 | French, Spanish, English: one engine, the language written from your `AbeWin.exe` |
+| Abe's Exoddus | 504.ae.1 | French, Spanish, English: one engine per language |
+
+**In this kit**
+
+- Exoddus, without a RAM cartridge: 32 KB more memory for the resources of
+  each screen (937,160 bytes, from 904,392). That memory came closest to full
+  in the Bonewerkz and the Brewery, where two demos used to stop before the
+  kit of 2026-12-07b. Nothing changes on screen: it is margin against that
+  stop. The copy of the palettes the engine keeps, 32 KB, now sits in the
+  console's fast memory instead of taking a share of that heap.
+- Exoddus: the four largest gas rooms (two in the Mines, two in the Brewery)
+  draw their gas in one pass instead of two. In the room measured, 0.6 ms
+  more free time per game tick in the emulator, which showed 30 pictures a
+  second either way.
+- Exoddus: a sprite in the far plane, drawn at half size, is now sent to
+  video memory at half size when its last picture allowed it, as Oddysee
+  does since the kit of 2026-12-07b. On the screen measured, 22 % less data
+  sent; the picture is the same, pixel for pixel.
+- Exoddus: finding an animation's description now takes at most 10 looks
+  into a sorted table instead of a walk through 668 rows. This happens each
+  time an animation is made, particles included. The gain was not measured.
+- Exoddus: where that memory comes from, 44 KB of the console's fast memory
+  taken back: text and tables nothing reads on the console (Abe's motion
+  names, the names of the creatures' brain functions), code that runs rarely
+  compiled for size, the path tables of each level cut to the paths it has,
+  the animation table packed, a table of the music sequences that was
+  stored twice.
+- Oddysee: unchanged. Its engine is the one of the kit of 2026-12-07b.
+
+**Verified**
+
+- Exoddus, in the Mednafen emulator, without a RAM cartridge, on the French
+  disc: the 22 demos of the Demos page played one after the other, each to its
+  end and back to the list; no sprite dropped, no video memory request
+  refused. The mechanism that frees Abe's animations when that memory runs
+  short never had to act; on the test build before this one it acted 103
+  times over the same 22 demos.
+- Exoddus, same emulator and disc: the gas of the Mines room measured drawn in
+  one pass.
+- Exoddus: the French disc leaves 56,672 bytes of fast memory to the game,
+  5,516 above what one pass of the gas needs; the Spanish one 58,144, the
+  English one 58,208.
+- These measurements were made on test builds numbered 499, 501 and 503, in
+  French. The Exoddus engines of this kit were built again after their source
+  was recorded: the French one is the same program, byte for byte, except its
+  version number. The Spanish and English ones were built then, from the same
+  source, and never started.
+- Oddysee, 22 of 22 files identical and the same boot area; Exoddus, 29 of
+  29 files identical and the same boot area.
+
+**Never run**
+
+- **Exoddus 504.ae.1 on a console.** Emulators under-count the work of the
+  console's video chips, and not evenly.
+- **Oddysee 496.ao.1 on a console.**
+- Exoddus: the Spanish and English engines, anywhere, not even to their main
+  menu; a film, a saved game then a load, on this engine; three of the four
+  gas rooms drawn in one pass (only the one in the Mines measured); the
+  screens that read the palette copy back (an electrocution); a RAM cartridge.
+- Exoddus: a saved game made in play and loaded with a Scrab, a Glukkon, a
+  crawling Slig or a Greeter alive; the credits and the end of the game.
+- Oddysee: the Spanish and English discs (the same engine as the French one, a
+  language block apart); an object that moves from the far plane to the near
+  one while it is on screen.
+- A disc made by this kit on a real console.
+- The films outside Windows: run once, on Linux with Abe's Oddysee, by a user
+  and not by this project. Exoddus under wine was never run.
+- Oddysee: the pad remap prompts, the console's own memory manager listing a
+  save, the hint flies in Spanish and in English.
+
 ## Kit 2026-12-07c
 
 | Game | Engine | Languages |
