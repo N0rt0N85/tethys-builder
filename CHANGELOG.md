@@ -4,6 +4,90 @@ One entry per kit, the newest first. A kit is named by its date; its engines
 are named by the build of each game they come from (`478.ao.5` is Oddysee,
 `478.ae.5` is Exoddus).
 
+## Kit 2026-12-09b
+
+| Game | Engine | Languages |
+|---|---|---|
+| Abe's Oddysee | 508.ao.1 | French, Spanish, English: one engine, the language written from your `AbeWin.exe` |
+| Abe's Exoddus | 508.ae.1 | French, Spanish, English: one engine per language |
+
+**In this kit**
+
+- Oddysee: a new OPTIONS page in the pause menu, with five switches kept
+  with the other options. The air shimmers over hot ground (the desert, and
+  under the furnace room's catwalk). The picture comes back from a screen
+  change through a mosaic. A notice shows the Mudokons saved and killed for
+  3 seconds when that count changes. Abe's GameSpeak words get subtitles. A
+  notice shows when a game is saved or loaded. Only the last one is on at
+  first.
+- Oddysee: the pause shows the time played. A save carries the date from the
+  console's clock and the time played, which the console's own memory
+  manager shows.
+- Oddysee: the 3D pad now answers in analog mode (it was silent there), and
+  its stick sets Abe's pace: sneak, walk or run.
+- Both games: the pieces an explosion throws (gibs) are drawn in one call
+  per group instead of one each. Each piece is drawn at its own size, also
+  when it flies alone. Before, a piece far from the camera was drawn at half
+  size, so a distant explosion now looks a little different from the
+  previous kits. Each line of text is drawn in one call too.
+- Exoddus: the code that plays the films now stays on the disc until a film
+  starts. It is read into memory just before each film, and the game's own
+  code is read back after it. This gives 30 KB of the console's fast memory
+  back to the game. Each film starts and ends after a short read of the
+  disc; how long it takes was not measured.
+- Oddysee: code that runs rarely is now compiled for size, to make room for
+  the above. The list of freed places in video memory has 16 entries, as in
+  Exoddus since the kit of 2026-12-07c.
+
+**Verified**
+
+- Oddysee, on the Ymir emulator, on the French disc of a test build of this
+  work, without the change to a piece flying alone: the pause, the OPTIONS
+  page, the subtitles, the save and load notices, the shimmering air and the
+  mosaic. Nothing abnormal was seen.
+- Oddysee, in the Mednafen emulator, without a RAM cartridge, on the French
+  disc: the OPTIONS page and its switches, the save and load notices, the 3D
+  pad's buttons in analog mode. Abe blown up on a mine of the first level:
+  his pieces are drawn, he comes back at the continue point, no stop.
+- Exoddus, same emulator, French disc: the boot with its five films, the
+  Films page, a new game with its three films and then play, a waiting demo.
+  Around each film the film code and then the game's code were read back
+  byte for byte. The demo "Greeters explosent" played to its end, no stop.
+- Gibs, both games, same emulator: from one saved state, the pieces flying
+  alone drawn the old way and then the new way. The game ran exactly as many
+  frames in both, three cases, and the distant pieces were drawn at their
+  own size.
+- Exoddus: the French disc leaves 85,136 bytes of fast memory to the game
+  (56,672 in the previous kit); the Spanish one 86,576, the English one 86,640.
+  The memory for each screen's resources without a cartridge is unchanged
+  (937,160 bytes). Oddysee leaves 53.1 KB to its objects.
+- These tests ran on test builds numbered 505, 506 and 507. The engines of
+  this kit were built again after their source was recorded: each of
+  its four programs is the one of those test builds, byte for byte, except
+  its version number. The tests ran on the French discs only.
+- Oddysee, 22 of 22 files identical and the same boot area; Exoddus, 29 of
+  29 files identical and the same boot area.
+
+**Never run**
+
+- **Either engine on a console.** Emulators under-count the work of the
+  console's video chips, and not evenly.
+- Oddysee: the Mudokon count notice in play; the 3D pad's stick; a save's
+  date and time played in the console's memory manager; the shimmering air
+  and the mosaic on a real video chip; a distant explosion in play (the
+  distant case was made by moving the pieces in a saved state); a Slig or a
+  Mudokon blown up; the Spanish and English discs (the same engine as the
+  French one, apart from its language block).
+- Exoddus: a film inside a level, and the time a film takes to start and to
+  end; the Spanish and English engines, anywhere; the 22 demos, played again
+  on this engine (last played on a test build numbered 503); a saved game
+  made in play and loaded with a Scrab, a Glukkon, a crawling Slig or a
+  Greeter alive; the credits and the end of the game.
+- A disc made by this kit on a real console.
+- The films outside Windows: run once, on Linux with Abe's Oddysee, by a user
+  and not by this project. Exoddus under wine was never run.
+- Oddysee: the pad remap prompts, the hint flies in Spanish and in English.
+
 ## Kit 2026-12-09
 
 | Game | Engine | Languages |
