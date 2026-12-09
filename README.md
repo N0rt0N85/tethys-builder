@@ -80,9 +80,10 @@ The image is `MODE1/2352`, a raw track, not a plain ISO.
   start a CD-R: it needs a modchip, or a boot method of its own.
 
 In the game, **START+Y** saves where you stand and **START+Z** goes back there.
-The buttons drawn in the game's screens are the Saturn pad's. In Abe's
-Oddysee the 3D pad also works in its analog mode, and the pause menu has an
-OPTIONS page (OPCIONES in Spanish).
+The buttons drawn in the game's screens are the Saturn pad's. In both games
+the 3D pad also works in its analog mode, where the stick sets Abe's pace,
+and the pause shows the time played. In Abe's Oddysee the pause menu also
+has an OPTIONS page (OPCIONES in Spanish).
 
 ## Languages
 

@@ -4,6 +4,64 @@ One entry per kit, the newest first. A kit is named by its date; its engines
 are named by the build of each game they come from (`478.ao.5` is Oddysee,
 `478.ae.5` is Exoddus).
 
+## Kit 2026-12-10
+
+| Game | Engine | Languages |
+|---|---|---|
+| Abe's Oddysee | 508.ao.1 | French, Spanish, English: one engine, the language written from your `AbeWin.exe` (unchanged since the kit of 2026-12-09b) |
+| Abe's Exoddus | 510.ae.1 | French, Spanish, English: one engine per language |
+
+**In this kit**
+
+- Exoddus: the 3D pad now answers in analog mode (it was silent there), and
+  its stick sets Abe's pace: sneak, walk or run, as in Oddysee.
+- Exoddus: the pause shows the time played, at the left of its top row. A
+  save carries the date from the console's clock, which the console's own
+  memory manager shows, and the time played, which a load brings back. A
+  save made by an older kit loads with the time played at 0.
+- Exoddus, without a RAM cartridge: 16 KB more memory for each screen's
+  resources (953,544 bytes instead of 937,160). This is margin against the
+  "memory full" stop seen before in Bonewerkz and the Brewery. The Mines'
+  gas is still drawn in one pass.
+
+**Verified**
+
+- Exoddus, in the Mednafen emulator, without a RAM cartridge, on the French
+  disc of a test build of this work: the 22 demos of the Demos page, each to
+  its end and back to the list; a new game; the pause holding the time
+  played; a save, and the bytes it wrote in the console's memory (the date,
+  79 seconds played); a load from the pause and from the main menu, each
+  bringing Abe and the time played back.
+- Same emulator, with a 3D pad in analog mode: its buttons, cross and START,
+  films passed, and the stick pushed fully, which makes Abe run.
+- Two faults found by those runs were corrected, then run again on a second
+  test build: the time in the pause showed no figure, and after a load from
+  the main menu the time played did not count until the first pause.
+- Exoddus: the French disc leaves 67,296 bytes of fast memory to the game,
+  above the 51,156 that one pass of the gas needs.
+- These tests ran on test builds numbered 509. The engines of this kit were
+  built again after their source was recorded: the French one is the
+  program of the last test build, byte for byte, except its version
+  number. The tests ran on the French disc only.
+- Discs made by this kit from the French games, without films, compared with
+  the discs built from the source: Oddysee, 22 of 22 files identical and the same boot area; Exoddus, 29 of
+  29 files identical and the same boot area.
+
+**Never run**
+
+- **Either engine on a console.** Emulators under-count the work of the
+  console's video chips, and not evenly.
+- Exoddus: the 3D pad's stick pushed part of the way (sneak and walk); the
+  Spanish and English engines, anywhere; a save made by an older kit loaded
+  by this one, and the reverse; the date as the console's memory manager
+  shows it; a film inside a level; a saved game made in play and loaded with
+  a Scrab, a Glukkon, a crawling Slig or a Greeter alive; the credits and the
+  end of the game.
+- Oddysee: see the kit of 2026-12-09b; its engine has not changed.
+- A disc made by this kit on a real console.
+- The films outside Windows: run once, on Linux with Abe's Oddysee, by a user
+  and not by this project. Exoddus under wine was never run.
+
 ## Kit 2026-12-09b
 
 | Game | Engine | Languages |
