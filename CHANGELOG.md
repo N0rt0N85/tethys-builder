@@ -4,6 +4,97 @@ One entry per kit, the newest first. A kit is named by its date; its engines
 are named by the build of each game they come from (`478.ao.5` is Oddysee,
 `478.ae.5` is Exoddus).
 
+## Kit 2026-12-14
+
+| Game | Engine | Languages |
+|---|---|---|
+| Abe's Oddysee | 515.ao.1 | French, Spanish, English: one engine, the language written from your `AbeWin.exe` |
+| Abe's Exoddus | 515.ae.1 | French, Spanish, English: one engine per language |
+
+**In this kit**
+
+- The kit checks for the Python modules it needs before it converts
+  anything: Pillow for both games, plus numpy for Exoddus with its sounds.
+  If one is missing, it names it, gives the command that installs it
+  (`python -m pip install pillow numpy`) and writes nothing. Before this,
+  Oddysee stopped partway with "No module named 'PIL'" and "D2 conversion
+  failed". The README's steps now include that command.
+- Both games, in pause: the scenery in front of Abe and the scrolling text
+  of the LCD screens now stay visible, dimmed under the menu as on PS1.
+  Before, they were hidden. The pause is now darkened by a layer of the
+  console's video chip instead of by its palettes, and the icon of the
+  Exoddus SCORE page keeps its colours. When an effect on screen rules
+  that layer out (a fade, the laughing gas, the bells' wave, an iris), the
+  pause uses the former way, which hides them, for as long as it lasts.
+- Both games run faster on busy screens. The speed-ups: finding room in
+  video memory takes one pass per row; Exoddus has 128 texture slots; the
+  renderer finds things through indexes instead of searching for them.
+  Measured in the Mednafen emulator, step by step:
+  - finding room in video memory: 773.9 to 132.9 ms over the "Glukkon"
+    demo of Exoddus, 42.8 to 14.5 ms over an attract demo of Oddysee;
+  - then the renderer, Exoddus, over 98 screens of its demos: 5.9 % less
+    per tick, then 4.6 % less. Late ticks went from 4.5 % to 2.8 %. On
+    FeeCo Depot, path 13, camera 3, the busiest screen measured, a tick
+    went from 41.5 to 34.8 ms;
+  - Oddysee: 2.4 % less per tick, then 2.5 % less.
+
+**Verified**
+
+- In the Mednafen emulator, without a RAM cartridge, on discs of this kit's
+  engines built from the recorded source:
+  - Oddysee French, attract demos 1, 7 and 26, each back on the main menu;
+  - Exoddus French, demos 4, 14 and 17 of the Demos page, each back on the
+    list;
+  - the pause on the English Oddysee disc, at RuptureFarms (the LCD text
+    dimmed under the menu), and on the Spanish Exoddus disc.
+- On French test discs of the same code, same emulator:
+  - the pause in Oddysee on a screen with scenery in front of Abe (drawn,
+    dimmed) and at RuptureFarms (LCD text), and in the Mines of Exoddus
+    (LCD text). The plane was used on every pause.
+  - The former way, forced on the first frame of a pause in both games:
+    the scenery and the texts were hidden on that frame, not shown
+    undimmed.
+- The speed work, on French test discs:
+  - every placement in video memory was the same with the old and the new
+    search, and so was every picture compared;
+  - test builds ran each new lookup beside the search it replaces, at every
+    call, over the demos of both games: millions of answers, none
+    different;
+  - Exoddus: the 22 demos, each to its end. Oddysee: the 30 attract demos,
+    each to its end.
+- Memory, without a cartridge:
+  - Exoddus leaves 59,648 bytes of fast memory to the game in French,
+    61,088 in Spanish and 61,152 in English. One pass of the gas needs
+    51,156;
+  - Oddysee leaves 46.1 KB.
+- The new check, from the unpacked kit, on the Oddysee install: with a
+  Python that lacks Pillow, it stops with the message above and writes
+  nothing.
+- The kit's engines are those of the discs above. Discs made by this kit
+  from the French games, without films, compared with the discs built from
+  the source: Oddysee, 22 of 22 files identical and the same boot area; Exoddus, 29 of 29
+  files identical and the same boot area.
+
+**Never run**
+
+- **Either engine on a console.** Emulators under-count the work of the
+  console's video chips, and not evenly.
+- The pause:
+  - going back to the former way by itself (the gas released, the bells'
+    wave, an iris or a fade under the pause): only the forced first frame
+    ran;
+  - the Load and Save pages of Exoddus;
+  - the gas clock, the meter countdown and the brew counter of Exoddus.
+    They go through the same text path as the LCD screens, which ran.
+- The Spanish and English engines, apart from the pause above.
+- A whole playthrough of either game with the speed work: only the demos.
+- What the kit of 2026-12-10 lists as never run for Exoddus, and the kit of
+  2026-12-09b for Oddysee, still holds.
+- A disc made by this kit on a real console.
+- The new module check on the Exoddus install, and outside Windows.
+- The films outside Windows: run once, on Linux with Abe's Oddysee, by a user
+  and not by this project. Exoddus under wine was never run.
+
 ## Kit 2026-12-10
 
 | Game | Engine | Languages |

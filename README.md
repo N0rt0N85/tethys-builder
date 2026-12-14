@@ -33,7 +33,13 @@ No compiler, no SDK, no git: the kit is self-contained.
    **`Tethys-kit-<date>.zip`** and unpack it. Not the two *Source code*
    archives GitHub adds to every release: they hold only this page.
 2. Open a terminal in the unpacked directory (Windows: right-click inside the
-   folder in Explorer, *Open in Terminal*) and type:
+   folder in Explorer, *Open in Terminal*). Once, install the two Python
+   modules the conversion uses (the kit stops and says so if one is missing):
+
+   ```
+   python -m pip install pillow numpy
+   ```
+3. Then type:
 
    ```
    python tethys_convert.py "<the directory the game is installed in>"
